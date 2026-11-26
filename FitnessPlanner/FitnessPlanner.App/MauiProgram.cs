@@ -27,18 +27,26 @@ namespace FitnessPlanner.App
 #if DEBUG
     		builder.Logging.AddDebug();
 #endif
-
+            // Dashboard
             builder.Services.AddTransient<DashboardViewModel>();
             builder.Services.AddTransient<DashboardPage>();
 
+            // Activity management
             builder.Services.AddSingleton<IActivityService, ActivityService>(); //Temporary in-memory activity data
 
+            // Diary
             builder.Services.AddTransient<DiaryViewModel>();
             builder.Services.AddTransient<DiaryPage>();
 
+            // Local database
             builder.Services.AddSingleton<AppDatabase>();
+
+            // User profile management
             builder.Services.AddSingleton<IUserProfileRepository, SQLiteUserProfileRepository>();
             builder.Services.AddTransient<IUserProfileService, UserProfileService>();
+
+            // Temporary authentication
+            builder.Services.AddSingleton<IAuthenticationService, MockAuthenticationService>();
 
             return builder.Build();
         }
