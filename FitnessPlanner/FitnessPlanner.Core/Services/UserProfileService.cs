@@ -7,8 +7,7 @@ public class UserProfileService : IUserProfileService
 {
     private readonly IUserProfileRepository profileRepository;
 
-    public UserProfileService(
-        IUserProfileRepository profileRepository)
+    public UserProfileService(IUserProfileRepository profileRepository)
     {
         this.profileRepository = profileRepository;
     }
@@ -17,10 +16,7 @@ public class UserProfileService : IUserProfileService
     {
         if (string.IsNullOrWhiteSpace(userId))
         {
-            throw new ArgumentException(
-                "A valid user ID is required.",
-                nameof(userId)
-            );
+            throw new ArgumentException("A valid user ID is required.", nameof(userId));
         }
 
         return await profileRepository.GetProfileAsync(userId);
@@ -42,31 +38,22 @@ public class UserProfileService : IUserProfileService
 
         if (string.IsNullOrWhiteSpace(profile.UserId))
         {
-            throw new ArgumentException(
-                "A profile must be associated with a user account."
-            );
+            throw new ArgumentException("A profile must be associated with a user account.");
         }
 
         if (string.IsNullOrWhiteSpace(profile.DisplayName))
         {
-            throw new ArgumentException(
-                "Please enter a display name."
-            );
+            throw new ArgumentException("Please enter a display name.");
         }
 
         if (profile.DaysPerWeek < 1 || profile.DaysPerWeek > 7)
         {
-            throw new ArgumentException(
-                "Training days must be between 1 and 7."
-            );
+            throw new ArgumentException("Training days must be between 1 and 7.");
         }
 
-        if (profile.PreferredSessionMinutes < 10 ||
-            profile.PreferredSessionMinutes > 240)
+        if (profile.PreferredSessionMinutes < 10 || profile.PreferredSessionMinutes > 240)
         {
-            throw new ArgumentException(
-                "Workout duration must be between 10 and 240 minutes."
-            );
+            throw new ArgumentException("Workout duration must be between 10 and 240 minutes.");
         }
 
         string[] supportedFitnessLevels =
@@ -78,9 +65,7 @@ public class UserProfileService : IUserProfileService
 
         if (!supportedFitnessLevels.Contains(profile.FitnessLevel))
         {
-            throw new ArgumentException(
-                "Please select a valid fitness level."
-            );
+            throw new ArgumentException("Please select a valid fitness level.");
         }
 
         string[] supportedGoals =
@@ -94,9 +79,7 @@ public class UserProfileService : IUserProfileService
 
         if (!supportedGoals.Contains(profile.PrimaryGoal))
         {
-            throw new ArgumentException(
-                "Please select a valid fitness goal."
-            );
+            throw new ArgumentException("Please select a valid fitness goal.");
         }
 
         string[] supportedLocations =
@@ -108,9 +91,7 @@ public class UserProfileService : IUserProfileService
 
         if (!supportedLocations.Contains(profile.TrainingLocation))
         {
-            throw new ArgumentException(
-                "Please select a valid training location."
-            );
+            throw new ArgumentException("Please select a valid training location.");
         }
     }
 }

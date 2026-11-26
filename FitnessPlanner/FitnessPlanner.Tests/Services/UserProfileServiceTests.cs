@@ -26,8 +26,7 @@ public class UserProfileServiceTests
         await service.SaveProfileAsync(profile);
 
         // Assert
-        var savedProfile =
-            await repository.GetProfileAsync(profile.UserId);
+        var savedProfile = await repository.GetProfileAsync(profile.UserId);
 
         Assert.NotNull(savedProfile);
         Assert.Equal("Test User", savedProfile.DisplayName);
@@ -101,7 +100,6 @@ public class UserProfileServiceTests
         Assert.Equal(0, repository.SaveCallCount);
     }
 
-
     [Fact]
     public async Task SaveProfileAsync_EmptyDisplayName_IsRejected()
     {
@@ -140,8 +138,6 @@ public class UserProfileServiceTests
             () => service.GetProfileAsync("")
         );
     }
-
-
 
     private static UserProfile CreateValidProfile()
     {

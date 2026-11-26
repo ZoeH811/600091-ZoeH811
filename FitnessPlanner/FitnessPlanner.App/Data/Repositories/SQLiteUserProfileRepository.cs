@@ -15,10 +15,7 @@ public class SQLiteUserProfileRepository : IUserProfileRepository
     public async Task<UserProfile?> GetProfileAsync(string userId)
     {
         if (string.IsNullOrWhiteSpace(userId))
-            throw new ArgumentException(
-                "A user ID is required.",
-                nameof(userId)
-            );
+            throw new ArgumentException("A user ID is required.", nameof(userId));
 
         var database = await appDatabase.GetConnectionAsync();
 
@@ -33,9 +30,7 @@ public class SQLiteUserProfileRepository : IUserProfileRepository
             throw new ArgumentNullException(nameof(profile));
 
         if (string.IsNullOrWhiteSpace(profile.UserId))
-            throw new ArgumentException(
-                "A profile must have a user ID."
-            );
+            throw new ArgumentException("A profile must have a user ID.");
 
         var database = await appDatabase.GetConnectionAsync();
 

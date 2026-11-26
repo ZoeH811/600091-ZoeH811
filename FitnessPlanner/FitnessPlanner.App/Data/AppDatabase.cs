@@ -10,7 +10,6 @@ public class AppDatabase
 
     private readonly SemaphoreSlim initializationLock = new(1, 1);
 
-
     public async Task InitializeAsync()
     {
         if (database is not null)
@@ -23,10 +22,7 @@ public class AppDatabase
             if (database is not null)
                 return;
 
-            string databasePath = Path.Combine(
-                FileSystem.AppDataDirectory,
-                "fitnessplanner.db3"
-            );
+            string databasePath = Path.Combine(FileSystem.AppDataDirectory, "fitnessplanner.db3");
 
             var connection = new SQLiteAsyncConnection(
                 databasePath,

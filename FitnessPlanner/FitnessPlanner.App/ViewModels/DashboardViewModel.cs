@@ -17,7 +17,6 @@ public partial class DashboardViewModel : ObservableObject
 
     public double ExperienceProgress => PetExperience / 100.0;
 
-
     [RelayCommand]
     private void GainExperience()
     {
