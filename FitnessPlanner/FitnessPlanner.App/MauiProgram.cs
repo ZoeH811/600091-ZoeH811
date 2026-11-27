@@ -38,6 +38,10 @@ namespace FitnessPlanner.App
             builder.Services.AddTransient<DiaryViewModel>();
             builder.Services.AddTransient<DiaryPage>();
 
+            // Login
+            builder.Services.AddTransient<LoginViewModel>();
+            builder.Services.AddTransient<LoginPage>();
+
             // Local database
             builder.Services.AddSingleton<AppDatabase>();
 

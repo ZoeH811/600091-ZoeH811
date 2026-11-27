@@ -25,6 +25,32 @@
 
             </VerticalStackLayout>
 
+            <!-- Temporary Authentication Testing -->
+            <Border
+                Stroke="#D0D0D0"
+                StrokeThickness="1"
+                Padding="15">
+
+                <VerticalStackLayout Spacing="10">
+
+                    <Label
+                        Text="Authentication Testing"
+                        FontSize="18"
+                        FontAttributes="Bold" />
+
+                    <Label
+                        Text="Temporary access to the login page."
+                        FontSize="14"
+                        TextColor="Gray" />
+
+                    <Button
+                        Text="Open Login Page"
+                        Clicked="OnLoginClicked" />
+
+                </VerticalStackLayout>
+
+            </Border>
+
             <!--Pet Section-->
             <Border
             Stroke="#D0D0D0"

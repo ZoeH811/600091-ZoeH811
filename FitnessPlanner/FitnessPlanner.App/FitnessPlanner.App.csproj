@@ -83,6 +83,9 @@
 	  <MauiXaml Update="Views\DiaryPage.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
+	  <MauiXaml Update="Views\LoginPage.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
 	  <MauiXaml Update="Views\PetPage.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
