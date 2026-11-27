@@ -1,7 +1,6 @@
 ﻿using FitnessPlanner.App.Data;
 using System.Diagnostics;
 
-
 namespace FitnessPlanner.App
 {
     public partial class App : Application
