@@ -6,6 +6,9 @@ using System.Collections.ObjectModel;
 
 namespace FitnessPlanner.App.ViewModels;
 
+/// <summary>
+/// Manages the presentation state and user interactions associated with the activity diary.
+/// </summary>
 public partial class DiaryViewModel : ObservableObject
 {
     private readonly IActivityService activityService;

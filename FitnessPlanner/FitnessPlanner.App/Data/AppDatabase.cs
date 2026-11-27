@@ -4,6 +4,9 @@ using FitnessPlanner.App.Models;
 
 namespace FitnessPlanner.App.Data;
 
+/// <summary>
+/// Manages the applications local SQLite datebase information.
+/// </summary>
 public class AppDatabase
 {
     private SQLiteAsyncConnection? database;

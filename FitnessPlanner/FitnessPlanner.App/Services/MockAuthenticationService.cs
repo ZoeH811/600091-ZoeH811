@@ -3,12 +3,14 @@ using FitnessPlanner.Core.Models;
 
 namespace FitnessPlanner.App.Services;
 
+/// <summary>
+/// Provides a temporary in memory implementation of the authentication service for development and testing purposes ONLY.
+/// </summary>
 public class MockAuthenticationService : IAuthenticationService
 {
     private const string DemoPassword = "DemoPassword123!";
 
-    private readonly Dictionary<string, AuthenticatedUser> users =
-        new(StringComparer.OrdinalIgnoreCase);
+    private readonly Dictionary<string, AuthenticatedUser> users = new(StringComparer.OrdinalIgnoreCase);
 
     private AuthenticatedUser? currentUser;
 
@@ -23,9 +25,7 @@ public class MockAuthenticationService : IAuthenticationService
         users.Add(demoUser.Email, demoUser);
     }
 
-    public Task<AuthenticationResult> RegisterAsync(
-        string email,
-        string password)
+    public Task<AuthenticationResult> RegisterAsync(string email, string password)
     {
         email = email.Trim();
 
@@ -60,18 +60,14 @@ public class MockAuthenticationService : IAuthenticationService
 
         currentUser = user;
 
-        return Task.FromResult(
-            AuthenticationResult.Success(user));
+        return Task.FromResult(AuthenticationResult.Success(user));
     }
 
-    public Task<AuthenticationResult> LoginAsync(
-        string email,
-        string password)
+    public Task<AuthenticationResult> LoginAsync(string email, string password)
     {
         email = email.Trim();
 
-        if (!users.TryGetValue(email, out var user) ||
-            password != DemoPassword)
+        if (!users.TryGetValue(email, out var user) || password != DemoPassword)
         {
             return Task.FromResult(
                 AuthenticationResult.Failure(
@@ -80,8 +76,7 @@ public class MockAuthenticationService : IAuthenticationService
 
         currentUser = user;
 
-        return Task.FromResult(
-            AuthenticationResult.Success(user));
+        return Task.FromResult(AuthenticationResult.Success(user));
     }
 
     public Task LogoutAsync()

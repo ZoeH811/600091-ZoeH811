@@ -3,6 +3,9 @@ using FitnessPlanner.Core.Models;
 
 namespace FitnessPlanner.Core.Services;
 
+/// <summary>
+/// Provides application level functionality for managing user profiles and fitness preferences.
+/// </summary>
 public class UserProfileService : IUserProfileService
 {
     private readonly IUserProfileRepository profileRepository;

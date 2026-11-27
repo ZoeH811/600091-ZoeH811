@@ -3,6 +3,9 @@ using CommunityToolkit.Mvvm.Input;
 
 namespace FitnessPlanner.App.ViewModels;
 
+/// <summary>
+/// Manages the presentation state and user interactions associated with the application dashboard.
+/// </summary>
 public partial class DashboardViewModel : ObservableObject
 {
     [ObservableProperty]

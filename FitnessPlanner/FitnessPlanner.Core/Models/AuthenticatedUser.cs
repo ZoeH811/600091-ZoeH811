@@ -1,5 +1,8 @@
 ﻿namespace FitnessPlanner.Core.Models;
 
+/// <summary>
+/// Represents the identity of a successfully authenticated user.
+/// </summary>
 public class AuthenticatedUser
 {
     public string UserId { get; init; } = string.Empty;

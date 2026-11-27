@@ -2,6 +2,9 @@
 
 namespace FitnessPlanner.Core.Models;
 
+/// <summary>
+/// Represents the personal profile and fitness related information associated with an application user.
+/// </summary>
 public class UserProfile
 {
     [PrimaryKey, AutoIncrement]

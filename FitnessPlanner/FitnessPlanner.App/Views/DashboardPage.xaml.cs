@@ -2,6 +2,9 @@ using FitnessPlanner.App.ViewModels;
 
 namespace FitnessPlanner.App.Views;
 
+/// <summary>
+/// Represents the main application dashboard providing access to workout information, virtul companion progression and core application features.
+/// </summary>
 public partial class DashboardPage : ContentPage
 {
 	public DashboardPage(DashboardViewModel viewModel)

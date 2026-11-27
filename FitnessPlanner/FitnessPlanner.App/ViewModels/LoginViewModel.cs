@@ -1,11 +1,13 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using FitnessPlanner.Core.Interfaces;
-
 using System.Net.Mail;
 
 namespace FitnessPlanner.App.ViewModels;
 
+/// <summary>
+/// Manages the presentation state, input validation and authentication interactions associated with the login page.
+/// </summary>
 public partial class LoginViewModel : ObservableObject
 {
     private readonly IAuthenticationService authenticationService;

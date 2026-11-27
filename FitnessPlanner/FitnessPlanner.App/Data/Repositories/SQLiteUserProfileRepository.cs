@@ -3,6 +3,9 @@ using FitnessPlanner.Core.Models;
 
 namespace FitnessPlanner.App.Data.Repositories;
 
+/// <summary>
+/// Provides SQLite based implementation of the user profile repository for local data persistence.
+/// </summary>
 public class SQLiteUserProfileRepository : IUserProfileRepository
 {
     private readonly AppDatabase appDatabase;

@@ -2,6 +2,9 @@
 
 namespace FitnessPlanner.App.Models;
 
+/// <summary>
+/// Represents a physical activity recorded within the application.
+/// </summary>
 public class Activity
 {
     [PrimaryKey, AutoIncrement]
