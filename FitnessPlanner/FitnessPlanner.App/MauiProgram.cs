@@ -3,6 +3,8 @@ using FitnessPlanner.App.ViewModels;
 using FitnessPlanner.App.Views;
 using FitnessPlanner.App.Services;
 using FitnessPlanner.App.Data;
+using FitnessPlanner.App.Data.Cloud;
+using FitnessPlanner.App.Configuration;
 
 using FitnessPlanner.Core.Interfaces;
 using FitnessPlanner.Core.Services;
@@ -51,6 +53,24 @@ namespace FitnessPlanner.App
 
             // Temporary authentication
             builder.Services.AddSingleton<IAuthenticationService, MockAuthenticationService>();
+
+            // Register a shared Supabase client for cloud authentication and database operations throughout the application.
+            builder.Services.AddSingleton<Supabase.Client>(_ =>
+            {
+                var options = new Supabase.SupabaseOptions
+                {
+                    AutoRefreshToken = true,
+                    AutoConnectRealtime = false
+                };
+
+                return new Supabase.Client(
+                    SupabaseConfig.Url,
+                    SupabaseConfig.PublishableKey,
+                    options);
+            });
+
+            // Register the cloud infrastructure initialisation service.
+            builder.Services.AddSingleton<SupabaseInitializer>();
 
             return builder.Build();
         }

@@ -70,6 +70,7 @@
 		<PackageReference Include="Microsoft.Maui.Controls" Version="10.0.130" />
 		<PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="10.0.15" />
 		<PackageReference Include="sqlite-net-pcl" Version="1.11.285" />
+		<PackageReference Include="Supabase" Version="8.15.0" />
 	</ItemGroup>
 
 	<ItemGroup>
@@ -92,10 +93,6 @@
 	  <MauiXaml Update="Views\PlannerPage.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
-	</ItemGroup>
-
-	<ItemGroup>
-	  <Folder Include="Data\Interfaces\" />
 	</ItemGroup>
 
 </Project>

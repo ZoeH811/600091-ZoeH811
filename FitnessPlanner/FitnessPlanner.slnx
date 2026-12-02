@@ -1,4 +1,9 @@
 <Solution>
+  <Folder Name="/Database/" />
+  <Folder Name="/Database/Migrations/">
+    <File Path="001_CreateUserProfiles.sql" />
+    <File Path="002_ConfigureUserProfilePolicies.sql" />
+  </Folder>
   <Project Path="FitnessPlanner.App/FitnessPlanner.App.csproj">
     <Deploy Solution="Debug|*" />
   </Project>
