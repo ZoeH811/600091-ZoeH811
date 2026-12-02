@@ -52,7 +52,7 @@ namespace FitnessPlanner.App
             builder.Services.AddTransient<IUserProfileService, UserProfileService>();
 
             // Temporary authentication
-            builder.Services.AddSingleton<IAuthenticationService, MockAuthenticationService>();
+            //builder.Services.AddSingleton<IAuthenticationService, MockAuthenticationService>();
 
             // Register a shared Supabase client for cloud authentication and database operations throughout the application.
             builder.Services.AddSingleton<Supabase.Client>(_ =>
@@ -71,6 +71,11 @@ namespace FitnessPlanner.App
 
             // Register the cloud infrastructure initialisation service.
             builder.Services.AddSingleton<SupabaseInitializer>();
+
+            // Cloud-based authentication
+            builder.Services.AddSingleton<
+                IAuthenticationService,
+                SupabaseAuthenticationService>();
 
             return builder.Build();
         }
