@@ -8,4 +8,8 @@ public interface INavigationService
     Task ShowAuthenticationAsync();
 
     Task ShowMainApplicationAsync();
+
+    Task ShowRegistrationAsync();
+
+    Task ShowLoginAsync();
 }

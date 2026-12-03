@@ -40,6 +40,14 @@
                 Text="Sign in"
                 Command="{Binding LoginCommand}" />
 
+            <Label
+                Text="Don't have an account?"
+                HorizontalOptions="Center" />
+
+            <Button
+                Text="Create an account"
+                Command="{Binding NavigateToRegistrationCommand}" />
+
             <ActivityIndicator
                 IsRunning="{Binding IsBusy}"
                 IsVisible="{Binding IsBusy}" />

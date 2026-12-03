@@ -83,4 +83,19 @@ public partial class LoginViewModel : ObservableObject
             IsBusy = false;
         }
     }
+
+    /// <summary>
+    /// Navigates to the account registration page.
+    /// </summary>
+    [RelayCommand]
+    private async Task NavigateToRegistrationAsync()
+    {
+        if (IsBusy)
+            return;
+
+        ErrorMessage = string.Empty;
+        Password = string.Empty;
+
+        await navigationService.ShowRegistrationAsync();
+    }
 }

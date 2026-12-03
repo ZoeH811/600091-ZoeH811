@@ -32,6 +32,31 @@ public class NavigationService : INavigationService
     }
 
     /// <summary>
+    /// Navigates to the account registration page.
+    /// </summary>
+    public Task ShowRegistrationAsync()
+    {
+        return MainThread.InvokeOnMainThreadAsync(
+            async () =>
+            {
+                await Shell.Current.GoToAsync("register");
+            });
+    }
+
+    /// <summary>
+    /// Returns to the root login page
+    /// within the authentication shell.
+    /// </summary>
+    public Task ShowLoginAsync()
+    {
+        return MainThread.InvokeOnMainThreadAsync(
+            async () =>
+            {
+                await Shell.Current.GoToAsync("//login");
+            });
+    }
+
+    /// <summary>
     /// Replaces the root page of the application window with a newly resolved page instance.
     /// </summary>
     private Task SetRootPageAsync<TPage>()

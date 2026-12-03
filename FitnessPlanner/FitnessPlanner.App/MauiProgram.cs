@@ -58,6 +58,10 @@ namespace FitnessPlanner.App
             builder.Services.AddTransient<LoginViewModel>();
             builder.Services.AddTransient<LoginPage>();
 
+            // Account registration
+            builder.Services.AddTransient<RegisterViewModel>();
+            builder.Services.AddTransient<RegisterPage>();
+
             // Local database
             builder.Services.AddSingleton<AppDatabase>();
 
