@@ -66,7 +66,9 @@ namespace FitnessPlanner.App
             builder.Services.AddSingleton<AppDatabase>();
 
             // User profile management
-            builder.Services.AddSingleton<IUserProfileRepository, SQLiteUserProfileRepository>();
+            // Cloud-based user profile persistence
+            builder.Services.AddSingleton< IUserProfileRepository, SupabaseUserProfileRepository>();
+
             builder.Services.AddTransient<IUserProfileService, UserProfileService>();
 
             // Temporary authentication

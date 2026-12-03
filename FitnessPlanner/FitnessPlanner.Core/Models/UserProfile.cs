@@ -24,4 +24,6 @@ public class UserProfile
     public int PreferredSessionMinutes { get; set; } = 45;
 
     public string TrainingLocation { get; set; } = "Gym";
+
+    public bool IsOnboardingCompleted { get; set; }
 }

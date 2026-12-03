@@ -51,6 +51,37 @@
 
             </Border>
 
+            <!-- Temporary cloud profile testing controls -->
+
+            <Border Padding="16">
+
+                <VerticalStackLayout Spacing="12">
+
+                    <Label
+            Text="Cloud Profile Testing"
+            FontAttributes="Bold"
+            FontSize="18" />
+
+                    <Button
+            Text="Create Test Profile"
+            Command="{Binding TestSaveProfileCommand}" />
+
+                    <Button
+            Text="Retrieve Profile"
+            Command="{Binding TestRetrieveProfileCommand}" />
+
+                    <Button
+            Text="Update Test Profile"
+            Command="{Binding TestUpdateProfileCommand}" />
+
+                    <Label
+            Text="{Binding ProfileTestStatus}"
+            FontSize="14" />
+
+                </VerticalStackLayout>
+
+            </Border>
+
             <!--Pet Section-->
             <Border
             Stroke="#D0D0D0"
