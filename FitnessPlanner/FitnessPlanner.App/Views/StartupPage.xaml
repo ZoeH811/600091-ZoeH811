@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:FitnessPlanner.App.ViewModels"
+    x:Class="FitnessPlanner.App.Views.StartupPage"
+    x:DataType="vm:StartupViewModel"
+    Title="Startup">
+
+    <Grid Padding="24">
+
+        <VerticalStackLayout
+            VerticalOptions="Center"
+            HorizontalOptions="Fill"
+            Spacing="20">
+
+            <Label
+                Text="Fitness Planner"
+                FontSize="32"
+                FontAttributes="Bold"
+                HorizontalTextAlignment="Center" />
+
+            <Label
+                Text="Your personal fitness journey"
+                FontSize="16"
+                HorizontalTextAlignment="Center" />
+
+            <ActivityIndicator
+                IsRunning="{Binding IsBusy}"
+                IsVisible="{Binding IsBusy}"
+                HeightRequest="40"
+                WidthRequest="40"
+                HorizontalOptions="Center" />
+
+            <Label
+                Text="{Binding StatusMessage}"
+                HorizontalTextAlignment="Center" />
+
+            <Label
+                Text="{Binding ErrorMessage}"
+                IsVisible="{Binding HasError}"
+                TextColor="Red"
+                HorizontalTextAlignment="Center" />
+
+            <Button
+                Text="Retry"
+                Command="{Binding InitializeCommand}"
+                IsVisible="{Binding HasError}" />
+
+        </VerticalStackLayout>
+
+    </Grid>
+
+</ContentPage>

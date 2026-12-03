@@ -31,12 +31,17 @@ namespace FitnessPlanner.App
 
 
 #endif
-            // Application navigation
+            // Application navigation & shells
             builder.Services.AddSingleton<INavigationService,NavigationService>();
 
-            // Application navigation shells
             builder.Services.AddTransient<AuthShell>();
             builder.Services.AddTransient<AppShell>();
+
+
+
+            // Application startup
+            builder.Services.AddTransient<StartupViewModel>();
+            builder.Services.AddTransient<StartupPage>();
 
             // Dashboard
             builder.Services.AddTransient<DashboardViewModel>();
@@ -72,10 +77,7 @@ namespace FitnessPlanner.App
                     AutoConnectRealtime = false
                 };
 
-                return new Supabase.Client(
-                    SupabaseConfig.Url,
-                    SupabaseConfig.PublishableKey,
-                    options);
+                return new Supabase.Client(SupabaseConfig.Url, SupabaseConfig.PublishableKey, options);
             });
 
             // Register the cloud infrastructure initialisation service.
