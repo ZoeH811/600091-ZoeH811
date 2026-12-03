@@ -1,6 +1,7 @@
 ﻿using FitnessPlanner.App.Data.Cloud;
 using FitnessPlanner.Core.Interfaces;
 using FitnessPlanner.Core.Models;
+using System.Diagnostics;
 
 namespace FitnessPlanner.App.Services;
 
@@ -11,14 +12,16 @@ public class SupabaseAuthenticationService : IAuthenticationService
 {
     private readonly Supabase.Client supabase;
     private readonly SupabaseInitializer supabaseInitializer;
+    private readonly SupabaseSessionPersistence sessionPersistence;
 
     /// <summary>
     /// Initialises a new instance of the Supabase authentication service.
     /// </summary>
-    public SupabaseAuthenticationService(Supabase.Client supabase, SupabaseInitializer supabaseInitializer)
+    public SupabaseAuthenticationService(Supabase.Client supabase, SupabaseInitializer supabaseInitializer, SupabaseSessionPersistence sessionPersistence)
     {
         this.supabase = supabase;
         this.supabaseInitializer = supabaseInitializer;
+        this.sessionPersistence = sessionPersistence;
     }
 
     /// <summary>
@@ -51,6 +54,9 @@ public class SupabaseAuthenticationService : IAuthenticationService
             {
                 return AuthenticationResult.Failure( "No authenticated session was established. " + "Check whether email verification is required.");
             }
+
+            // Await secure persistence of the authenticated session
+            await sessionPersistence.FlushAsync();
 
             var user = new AuthenticatedUser
             {
@@ -94,6 +100,9 @@ public class SupabaseAuthenticationService : IAuthenticationService
                 return AuthenticationResult.Failure( "Unable to establish an authenticated session.");
             }
 
+            // Await secure persistence before reporting success.
+            await sessionPersistence.FlushAsync();
+
             var user = new AuthenticatedUser
             {
                 UserId = session.User.Id!,
@@ -121,6 +130,15 @@ public class SupabaseAuthenticationService : IAuthenticationService
         {
             await supabase.Auth.SignOut();
         }
+
+        // Ensure persisted credentials are removed.
+        sessionPersistence.DestroySession();
+
+        // Await completion of secure storage removal.
+        await sessionPersistence.FlushAsync();
+
+        Debug.WriteLine(
+            "[Authentication] Logout and session removal completed.");
     }
 
     /// <summary>

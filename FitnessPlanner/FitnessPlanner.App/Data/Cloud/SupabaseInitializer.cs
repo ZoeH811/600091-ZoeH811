@@ -1,4 +1,6 @@
-﻿namespace FitnessPlanner.App.Data.Cloud;
+﻿using System.Diagnostics;
+
+namespace FitnessPlanner.App.Data.Cloud;
 
 /// <summary>
 /// Manages the initialisation of the shared Supabase client used for cloud authentication and database operations.
@@ -6,6 +8,7 @@
 public class SupabaseInitializer
 {
     private readonly Supabase.Client supabase;
+    private readonly SupabaseSessionPersistence sessionPersistence;
     private readonly SemaphoreSlim initializationLock = new(1, 1);
 
     /// <summary>
@@ -19,9 +22,13 @@ public class SupabaseInitializer
     /// <param name="supabase">
     /// The shared Supabase client.
     /// </param>
-    public SupabaseInitializer(Supabase.Client supabase)
+    /// <param name="sessionPersistence">
+    /// The session persistence adapter.
+    /// </param>
+    public SupabaseInitializer(Supabase.Client supabase, SupabaseSessionPersistence sessionPersistence)
     {
         this.supabase = supabase;
+        this.sessionPersistence = sessionPersistence;
     }
 
     /// <summary>
@@ -36,9 +43,30 @@ public class SupabaseInitializer
             if (IsInitialized)
                 return;
 
+            // Retrieve previously stored authentication data.
+            await sessionPersistence.PrepareAsync();
+
+            Debug.WriteLine(
+                "[Supabase] Session persistence prepared.");
+
+            // Supply the stored session to the authentication client.
+            supabase.Auth.LoadSession();
+
+            // Initialise the shared Supabase client.
             await supabase.InitializeAsync();
 
+            // Await any storage operations triggered during restoration.
+            await sessionPersistence.FlushAsync();
+
             IsInitialized = true;
+
+            Debug.WriteLine(
+                "[Supabase] Client initialised successfully.");
+
+            Debug.WriteLine(
+                supabase.Auth.CurrentSession is null
+                    ? "[Supabase] No active session."
+                    : "[Supabase] Active session available.");
         }
         finally
         {

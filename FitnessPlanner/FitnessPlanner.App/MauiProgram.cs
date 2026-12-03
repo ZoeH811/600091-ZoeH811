@@ -1,15 +1,17 @@
 ﻿using Microsoft.Extensions.Logging;
+
 using FitnessPlanner.App.ViewModels;
 using FitnessPlanner.App.Views;
 using FitnessPlanner.App.Services;
 using FitnessPlanner.App.Data;
 using FitnessPlanner.App.Data.Cloud;
 using FitnessPlanner.App.Configuration;
+using FitnessPlanner.App.Data.Repositories;
+using FitnessPlanner.App.Services.Interfaces;
 
 using FitnessPlanner.Core.Interfaces;
 using FitnessPlanner.Core.Services;
-using FitnessPlanner.App.Data.Repositories;
-using FitnessPlanner.App.Services.Interfaces;
+
 
 namespace FitnessPlanner.App
 {
@@ -36,8 +38,6 @@ namespace FitnessPlanner.App
 
             builder.Services.AddTransient<AuthShell>();
             builder.Services.AddTransient<AppShell>();
-
-
 
             // Application startup
             builder.Services.AddTransient<StartupViewModel>();
@@ -68,20 +68,37 @@ namespace FitnessPlanner.App
             // Temporary authentication
             //builder.Services.AddSingleton<IAuthenticationService, MockAuthenticationService>();
 
-            // Register a shared Supabase client for cloud authentication and database operations throughout the application.
-            builder.Services.AddSingleton<Supabase.Client>(_ =>
-            {
-                var options = new Supabase.SupabaseOptions
-                {
-                    AutoRefreshToken = true,
-                    AutoConnectRealtime = false
-                };
+            // Secure authentication session storage
+            builder.Services.AddSingleton<SecureSessionStorage>();
 
-                return new Supabase.Client(SupabaseConfig.Url, SupabaseConfig.PublishableKey, options);
-            });
+            // Supabase session persistence adapter
+            builder.Services.AddSingleton<SupabaseSessionPersistence>();
+
+            // Shared Supabase client
+            builder.Services.AddSingleton<Supabase.Client>(
+                serviceProvider =>
+                {
+                    var sessionPersistence = serviceProvider
+                        .GetRequiredService<SupabaseSessionPersistence>();
+
+                    var options = new Supabase.SupabaseOptions
+                    {
+                        AutoRefreshToken = true,
+                        AutoConnectRealtime = false,
+                        SessionHandler = sessionPersistence
+                    };
+
+                    return new Supabase.Client(
+                        SupabaseConfig.Url,
+                        SupabaseConfig.PublishableKey,
+                        options);
+                });
 
             // Register the cloud infrastructure initialisation service.
             builder.Services.AddSingleton<SupabaseInitializer>();
+
+            // Secure authentication session storage
+            builder.Services.AddSingleton<SecureSessionStorage>();
 
             // Cloud-based authentication
             builder.Services.AddSingleton<
