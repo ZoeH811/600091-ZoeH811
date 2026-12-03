@@ -44,8 +44,8 @@
                         TextColor="Gray" />
 
                     <Button
-                        Text="Open Login Page"
-                        Clicked="OnLoginClicked" />
+                        Text="Log out"
+                        Command="{Binding LogoutCommand}" />
 
                 </VerticalStackLayout>
 

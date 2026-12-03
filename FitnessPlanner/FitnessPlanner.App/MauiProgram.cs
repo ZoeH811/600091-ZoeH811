@@ -28,7 +28,16 @@ namespace FitnessPlanner.App
 
 #if DEBUG
     		builder.Logging.AddDebug();
+
+
 #endif
+            // Application navigation
+            builder.Services.AddSingleton<INavigationService,NavigationService>();
+
+            // Application navigation shells
+            builder.Services.AddTransient<AuthShell>();
+            builder.Services.AddTransient<AppShell>();
+
             // Dashboard
             builder.Services.AddTransient<DashboardViewModel>();
             builder.Services.AddTransient<DashboardPage>();

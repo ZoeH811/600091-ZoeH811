@@ -2,6 +2,7 @@
 using CommunityToolkit.Mvvm.Input;
 using FitnessPlanner.Core.Interfaces;
 using System.Net.Mail;
+using FitnessPlanner.App.Services.Interfaces;
 
 namespace FitnessPlanner.App.ViewModels;
 
@@ -11,6 +12,8 @@ namespace FitnessPlanner.App.ViewModels;
 public partial class LoginViewModel : ObservableObject
 {
     private readonly IAuthenticationService authenticationService;
+
+    private readonly INavigationService navigationService;
 
     [ObservableProperty]
     private string email = string.Empty;
@@ -24,10 +27,10 @@ public partial class LoginViewModel : ObservableObject
     [ObservableProperty]
     private bool isBusy;
 
-    public LoginViewModel(
-        IAuthenticationService authenticationService)
+    public LoginViewModel(IAuthenticationService authenticationService, INavigationService navigationService)
     {
         this.authenticationService = authenticationService;
+        this.navigationService = navigationService;
     }
 
     [RelayCommand]
@@ -68,12 +71,8 @@ public partial class LoginViewModel : ObservableObject
 
             Password = string.Empty;
 
-            // Temporary confirmation for initial testing.
-            // Navigation will be implemented next.
-            await Shell.Current.DisplayAlert(
-                "Login successful",
-                $"User ID: {result.User.UserId}",
-                "OK");
+            await navigationService.ShowMainApplicationAsync();
+
         }
         catch (Exception)
         {

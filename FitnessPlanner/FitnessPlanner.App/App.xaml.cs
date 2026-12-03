@@ -9,12 +9,15 @@ namespace FitnessPlanner.App
         private readonly AppDatabase appDatabase;
         private readonly SupabaseInitializer supabaseInitializer;
 
-        public App(AppDatabase appDatabase, SupabaseInitializer supabaseInitializer)
+        private readonly IServiceProvider serviceProvider;
+
+        public App(AppDatabase appDatabase, SupabaseInitializer supabaseInitializer, IServiceProvider serviceProvider)
         {
             InitializeComponent();
 
             this.appDatabase = appDatabase;
             this.supabaseInitializer = supabaseInitializer;
+            this.serviceProvider = serviceProvider;
         }
 
         protected override Window CreateWindow(IActivationState? activationState)
@@ -23,7 +26,7 @@ namespace FitnessPlanner.App
 
             _ = InitializeCloudAsync();
 
-            return new Window(new AppShell());
+            return new Window(serviceProvider.GetRequiredService<AuthShell>());
         }
 
         private async Task InitializeDatabaseAsync()
@@ -32,27 +35,12 @@ namespace FitnessPlanner.App
             {
                 await appDatabase.InitializeAsync();
 
-                Debug.WriteLine("SQLite database initialised successfully.");
+                Debug.WriteLine("[SQLite] Database initialised successfully.");
 
-                await MainThread.InvokeOnMainThreadAsync(
-                    () => Shell.Current.DisplayAlertAsync(
-                        "SQLite Test",
-                        "Database initialised successfully!",
-                        "OK"
-            )
-        );
             }
             catch (Exception ex)
             {
-                Debug.WriteLine($"SQLite initialisation failed: {ex}");
-
-                await MainThread.InvokeOnMainThreadAsync(
-                    () => Shell.Current.DisplayAlertAsync(
-                        "SQLite Error",
-                        ex.Message,
-                        "OK"
-            )
-        );
+                Debug.WriteLine($"[SQLite] Initialisation failed: {ex}");
             }
         }
 

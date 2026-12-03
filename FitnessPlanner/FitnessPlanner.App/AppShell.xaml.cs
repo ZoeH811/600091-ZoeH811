@@ -8,7 +8,6 @@ namespace FitnessPlanner.App
         {
             InitializeComponent();
 
-            Routing.RegisterRoute(nameof(LoginPage), typeof(LoginPage));
         }
     }
 }
