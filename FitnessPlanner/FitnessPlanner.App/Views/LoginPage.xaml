@@ -37,6 +37,11 @@
                 TextColor="Red" />
 
             <Button
+                Text="Retry loading profile"
+                Command="{Binding RetryNavigationCommand}"
+                IsVisible="{Binding RequiresNavigationRetry}" />
+
+            <Button
                 Text="Sign in"
                 Command="{Binding LoginCommand}" />
 

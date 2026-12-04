@@ -14,6 +14,10 @@ public partial class RegisterViewModel : ObservableObject
 {
     private readonly IAuthenticationService authenticationService;
     private readonly INavigationService navigationService;
+    private readonly IAuthenticationNavigationCoordinator authenticationNavigationCoordinator;
+
+    [ObservableProperty]
+    private bool requiresNavigationRetry;
 
     [ObservableProperty]
     private string email = string.Empty;
@@ -35,10 +39,12 @@ public partial class RegisterViewModel : ObservableObject
     /// </summary>
     public RegisterViewModel(
         IAuthenticationService authenticationService,
-        INavigationService navigationService)
+        INavigationService navigationService,
+        IAuthenticationNavigationCoordinator authenticationNavigationCoordinator)
     {
         this.authenticationService = authenticationService;
         this.navigationService = navigationService;
+        this.authenticationNavigationCoordinator = authenticationNavigationCoordinator;
     }
 
     /// <summary>
@@ -48,7 +54,7 @@ public partial class RegisterViewModel : ObservableObject
     [RelayCommand]
     private async Task RegisterAsync()
     {
-        if (isBusy)
+        if (isBusy || RequiresNavigationRetry)
             return;
 
         errorMessage = string.Empty;
@@ -77,10 +83,7 @@ public partial class RegisterViewModel : ObservableObject
             Debug.WriteLine(
                 "[Registration] Account created successfully.");
 
-            // Temporary destination until onboarding
-            // functionality has been implemented.
-            await navigationService
-                .ShowMainApplicationAsync();
+            await CompleteAuthenticatedNavigationAsync();
         }
         catch (Exception ex)
         {
@@ -152,12 +155,61 @@ public partial class RegisterViewModel : ObservableObject
     [RelayCommand]
     private async Task NavigateToLoginAsync()
     {
-        if (IsBusy)
+        if (IsBusy || RequiresNavigationRetry)
             return;
 
         Password = string.Empty;
         ConfirmPassword = string.Empty;
 
         await navigationService.ShowLoginAsync();
+    }
+
+    /// <summary>
+    /// Determines the newly registered user's destination.
+    /// </summary>
+    private async Task CompleteAuthenticatedNavigationAsync()
+    {
+        try
+        {
+            await authenticationNavigationCoordinator
+                .NavigateAuthenticatedUserAsync();
+
+            RequiresNavigationRetry = false;
+            ErrorMessage = string.Empty;
+        }
+        catch (Exception ex)
+        {
+            RequiresNavigationRetry = true;
+
+            ErrorMessage =
+                "Your account has been created, but your profile " +
+                "could not be loaded. Please retry.";
+
+            Debug.WriteLine(
+                $"[Registration] Navigation failed: " +
+                $"{ex.GetType().Name}");
+        }
+    }
+
+    /// <summary>
+    /// Retries navigation without attempting to create
+    /// the account again.
+    /// </summary>
+    [RelayCommand]
+    private async Task RetryNavigationAsync()
+    {
+        if (IsBusy || !RequiresNavigationRetry)
+            return;
+
+        try
+        {
+            IsBusy = true;
+
+            await CompleteAuthenticatedNavigationAsync();
+        }
+        finally
+        {
+            IsBusy = false;
+        }
     }
 }

@@ -1,6 +1,7 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using FitnessPlanner.Core.Interfaces;
+using System.Diagnostics;
 using System.Net.Mail;
 using FitnessPlanner.App.Services.Interfaces;
 
@@ -15,6 +16,8 @@ public partial class LoginViewModel : ObservableObject
 
     private readonly INavigationService navigationService;
 
+    private readonly IAuthenticationNavigationCoordinator authenticationNavigationCoordinator;
+
     [ObservableProperty]
     private string email = string.Empty;
 
@@ -27,16 +30,20 @@ public partial class LoginViewModel : ObservableObject
     [ObservableProperty]
     private bool isBusy;
 
-    public LoginViewModel(IAuthenticationService authenticationService, INavigationService navigationService)
+    [ObservableProperty]
+    private bool requiresNavigationRetry;
+
+    public LoginViewModel(IAuthenticationService authenticationService, INavigationService navigationService, IAuthenticationNavigationCoordinator authenticationNavigationCoordinator)
     {
         this.authenticationService = authenticationService;
         this.navigationService = navigationService;
+        this.authenticationNavigationCoordinator = authenticationNavigationCoordinator;
     }
 
     [RelayCommand]
     private async Task LoginAsync()
     {
-        if (IsBusy)
+        if (IsBusy || RequiresNavigationRetry)
             return;
 
         ErrorMessage = string.Empty;
@@ -71,7 +78,7 @@ public partial class LoginViewModel : ObservableObject
 
             Password = string.Empty;
 
-            await navigationService.ShowMainApplicationAsync();
+            await authenticationNavigationCoordinator.NavigateAuthenticatedUserAsync();
 
         }
         catch (Exception)
@@ -97,5 +104,54 @@ public partial class LoginViewModel : ObservableObject
         Password = string.Empty;
 
         await navigationService.ShowRegistrationAsync();
+    }
+
+    /// <summary>
+    /// Determines the authenticated user's destination
+    /// and handles profile retrieval or navigation failures.
+    /// </summary>
+    private async Task CompleteAuthenticatedNavigationAsync()
+    {
+        try
+        {
+            await authenticationNavigationCoordinator
+                .NavigateAuthenticatedUserAsync();
+
+            RequiresNavigationRetry = false;
+            ErrorMessage = string.Empty;
+        }
+        catch (Exception ex)
+        {
+            RequiresNavigationRetry = true;
+
+            ErrorMessage =
+                "You are signed in, but your profile could not " +
+                "be loaded. Please retry.";
+
+            Debug.WriteLine(
+                $"[Login] Navigation failed: {ex.GetType().Name}");
+        }
+    }
+
+    /// <summary>
+    /// Retries authenticated navigation without submitting
+    /// another authentication request.
+    /// </summary>
+    [RelayCommand]
+    private async Task RetryNavigationAsync()
+    {
+        if (IsBusy || !RequiresNavigationRetry)
+            return;
+
+        try
+        {
+            IsBusy = true;
+
+            await CompleteAuthenticatedNavigationAsync();
+        }
+        finally
+        {
+            IsBusy = false;
+        }
     }
 }

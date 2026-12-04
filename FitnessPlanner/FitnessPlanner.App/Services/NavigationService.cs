@@ -57,6 +57,15 @@ public class NavigationService : INavigationService
     }
 
     /// <summary>
+    /// Displays the onboarding shell for users who
+    /// have not completed their initial profile setup.
+    /// </summary>
+    public Task ShowOnboardingAsync()
+    {
+        return SetRootPageAsync<OnboardingShell>();
+    }
+
+    /// <summary>
     /// Replaces the root page of the application window with a newly resolved page instance.
     /// </summary>
     private Task SetRootPageAsync<TPage>()

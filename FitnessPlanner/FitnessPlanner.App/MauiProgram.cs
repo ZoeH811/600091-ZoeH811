@@ -35,13 +35,19 @@ namespace FitnessPlanner.App
 #endif
             // Application navigation & shells
             builder.Services.AddSingleton<INavigationService,NavigationService>();
+            builder.Services.AddTransient<IAuthenticationNavigationCoordinator, AuthenticationNavigationCoordinator>();
 
             builder.Services.AddTransient<AuthShell>();
             builder.Services.AddTransient<AppShell>();
+            builder.Services.AddTransient<OnboardingShell>();
 
             // Application startup
             builder.Services.AddTransient<StartupViewModel>();
             builder.Services.AddTransient<StartupPage>();
+
+            // User onboarding
+            builder.Services.AddTransient<OnboardingViewModel>();
+            builder.Services.AddTransient<OnboardingPage>();
 
             // Dashboard
             builder.Services.AddTransient<DashboardViewModel>();

@@ -59,6 +59,11 @@
                 TextColor="Red"
                 FontSize="14" />
 
+            <Button
+                Text="Retry loading profile"
+                Command="{Binding RetryNavigationCommand}"
+                IsVisible="{Binding RequiresNavigationRetry}" />
+
             <!-- Registration action -->
 
             <Button

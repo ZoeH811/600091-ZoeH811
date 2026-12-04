@@ -12,4 +12,6 @@ public interface INavigationService
     Task ShowRegistrationAsync();
 
     Task ShowLoginAsync();
+
+    Task ShowOnboardingAsync();
 }

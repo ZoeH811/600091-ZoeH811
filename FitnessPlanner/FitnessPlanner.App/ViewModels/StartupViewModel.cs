@@ -16,8 +16,8 @@ public partial class StartupViewModel : ObservableObject
 {
     private readonly AppDatabase appDatabase;
     private readonly SupabaseInitializer supabaseInitializer;
-    private readonly IAuthenticationService authenticationService;
-    private readonly INavigationService navigationService;
+
+    private readonly IAuthenticationNavigationCoordinator authenticationNavigationCoordinator;
 
     private bool hasCompletedStartup;
 
@@ -36,12 +36,11 @@ public partial class StartupViewModel : ObservableObject
     /// <summary>
     /// Initialises the startup ViewModel with the infrastructure and navigation dependencies.
     /// </summary>
-    public StartupViewModel(AppDatabase appDatabase, SupabaseInitializer supabaseInitializer, IAuthenticationService authenticationService, INavigationService navigationService)
+    public StartupViewModel(AppDatabase appDatabase, SupabaseInitializer supabaseInitializer, IAuthenticationNavigationCoordinator authenticationNavigationCoordinator)
     {
         this.appDatabase = appDatabase;
         this.supabaseInitializer = supabaseInitializer;
-        this.authenticationService = authenticationService;
-        this.navigationService = navigationService;
+        this.authenticationNavigationCoordinator = authenticationNavigationCoordinator;
     }
 
     /// <summary>
@@ -55,47 +54,33 @@ public partial class StartupViewModel : ObservableObject
 
         try
         {
-            isBusy = true;
-            hasError = false;
-            errorMessage = string.Empty;
+            IsBusy = true;
+            HasError = false;
+            ErrorMessage = string.Empty;
 
-            statusMessage = "Initialising local database...";
+            StatusMessage = "Initialising local database...";
 
             await appDatabase.InitializeAsync();
 
             Debug.WriteLine(
                 "[Startup] Local database initialised.");
 
-            statusMessage = "Initialising cloud services...";
+            StatusMessage = "Initialising cloud services...";
 
             await supabaseInitializer.InitializeAsync();
 
             Debug.WriteLine(
                 "[Startup] Cloud services initialised.");
 
-            statusMessage = "Checking authentication...";
+            StatusMessage = "Checking account and profile...";
 
-            var user = await authenticationService
-                .GetCurrentUserAsync();
-
-            if (user is null)
-            {
-                Debug.WriteLine(
-                    "[Startup] No authenticated user.");
-
-                await navigationService
-                    .ShowAuthenticationAsync();
-            }
-            else
-            {
-                Debug.WriteLine(
-                    "[Startup] Authenticated user available.");
-
-                await navigationService
-                    .ShowMainApplicationAsync();
-            }
+            await authenticationNavigationCoordinator
+                .NavigateAuthenticatedUserAsync();
 
             hasCompletedStartup = true;
+
+            Debug.WriteLine(
+                "[Startup] Startup completed successfully.");
         }
         catch (Exception ex)
         {
@@ -103,17 +88,17 @@ public partial class StartupViewModel : ObservableObject
                 $"[Startup] Initialisation failed: " +
                 $"{ex.GetType().Name}");
 
-            hasError = true;
+            HasError = true;
 
-            statusMessage = "Unable to start application.";
+            StatusMessage = "Unable to start application.";
 
-            errorMessage =
-                "Application initialisation was unsuccessful. " +
-                "Please try again.";
+            ErrorMessage =
+                "Unable to initialise your account or retrieve " +
+                "your profile. Please try again.";
         }
         finally
         {
-            isBusy = false;
+            IsBusy = false;
         }
     }
 }
