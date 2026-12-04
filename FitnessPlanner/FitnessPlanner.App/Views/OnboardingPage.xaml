@@ -6,51 +6,81 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:vm="clr-namespace:FitnessPlanner.App.ViewModels"
     x:DataType="vm:OnboardingViewModel"
-    Title="Onboarding">
+    Title="Fitness Profile Setup">
 
     <ScrollView>
 
         <VerticalStackLayout
             Padding="24"
-            Spacing="20">
+            Spacing="16">
 
             <Label
-                Text="Welcome to FitnessPlanner"
+                Text="Build your fitness profile"
                 FontSize="28"
                 FontAttributes="Bold" />
 
             <Label
-                Text="Your personal fitness journey starts here."
+                Text="Help us personalise your fitness experience."
                 FontSize="16" />
 
-            <Label
-                Text="You have not yet completed your fitness profile."
-                FontSize="16" />
+            <VerticalStackLayout
+                Spacing="12"
+                IsEnabled="{Binding IsProfileLoaded}">
 
-            <!-- Temporary development indicator -->
+                <Label Text="Display name" />
 
-            <Border Padding="16">
+                <Entry
+                    Text="{Binding DisplayName}"
+                    Placeholder="Enter your name" />
 
-                <VerticalStackLayout Spacing="8">
+                <Label Text="Primary fitness goal" />
 
-                    <Label
-                        Text="Onboarding Navigation Test"
-                        FontAttributes="Bold" />
+                <Picker
+                    ItemsSource="{Binding FitnessGoals}"
+                    SelectedItem="{Binding PrimaryGoal, Mode=TwoWay}" />
 
-                    <Label
-                        Text="You have successfully reached the onboarding shell." />
+                <Label Text="Fitness experience" />
 
-                </VerticalStackLayout>
+                <Picker
+                    ItemsSource="{Binding FitnessLevels}"
+                    SelectedItem="{Binding FitnessLevel, Mode=TwoWay}" />
 
-            </Border>
+                <Label Text="Training days per week" />
+
+                <Picker
+                    ItemsSource="{Binding TrainingDayOptions}"
+                    SelectedItem="{Binding DaysPerWeek, Mode=TwoWay}" />
+
+                <Label Text="Preferred session duration (minutes)" />
+
+                <Entry
+                    Text="{Binding PreferredSessionMinutes, Mode=TwoWay}"
+                    Keyboard="Numeric" />
+
+                <Label Text="Training location" />
+
+                <Picker
+                    ItemsSource="{Binding TrainingLocations}"
+                    SelectedItem="{Binding TrainingLocation, Mode=TwoWay}" />
+
+                <Button
+                    Text="Complete setup"
+                    Command="{Binding CompleteOnboardingCommand}" />
+
+            </VerticalStackLayout>
 
             <Label
                 Text="{Binding ErrorMessage}"
-                TextColor="Red" />
+                TextColor="Red"
+                FontSize="14" />
 
             <ActivityIndicator
                 IsRunning="{Binding IsBusy}"
                 IsVisible="{Binding IsBusy}" />
+
+            <Button
+                Text="Reload profile"
+                Command="{Binding LoadProfileCommand}" />
 
             <Button
                 Text="Log out"

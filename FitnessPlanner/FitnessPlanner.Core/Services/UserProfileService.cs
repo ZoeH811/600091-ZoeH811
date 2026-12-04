@@ -1,4 +1,5 @@
-﻿using FitnessPlanner.Core.Interfaces;
+﻿using FitnessPlanner.Core.Constants;
+using FitnessPlanner.Core.Interfaces;
 using FitnessPlanner.Core.Models;
 
 namespace FitnessPlanner.Core.Services;
@@ -49,50 +50,27 @@ public class UserProfileService : IUserProfileService
             throw new ArgumentException("Please enter a display name.");
         }
 
-        if (profile.DaysPerWeek < 1 || profile.DaysPerWeek > 7)
+        if (profile.DaysPerWeek < FitnessPreferenceOptions.MinimumTrainingDays || profile.DaysPerWeek > FitnessPreferenceOptions.MaximumTrainingDays)
         {
             throw new ArgumentException("Training days must be between 1 and 7.");
         }
 
-        if (profile.PreferredSessionMinutes < 10 || profile.PreferredSessionMinutes > 240)
+        if (profile.PreferredSessionMinutes < FitnessPreferenceOptions.MinimumSessionMinutes || profile.PreferredSessionMinutes > FitnessPreferenceOptions.MaximumSessionMinutes)
         {
             throw new ArgumentException("Workout duration must be between 10 and 240 minutes.");
         }
 
-        string[] supportedFitnessLevels =
-        {
-            "Beginner",
-            "Intermediate",
-            "Advanced"
-        };
-
-        if (!supportedFitnessLevels.Contains(profile.FitnessLevel))
+        if (!FitnessPreferenceOptions.FitnessLevels.Contains(profile.FitnessLevel))
         {
             throw new ArgumentException("Please select a valid fitness level.");
         }
 
-        string[] supportedGoals =
-        {
-            "General Fitness",
-            "Strength",
-            "Muscle Gain",
-            "Endurance",
-            "Weight Management"
-        };
-
-        if (!supportedGoals.Contains(profile.PrimaryGoal))
+        if (!FitnessPreferenceOptions.FitnessGoals.Contains(profile.PrimaryGoal))
         {
             throw new ArgumentException("Please select a valid fitness goal.");
         }
 
-        string[] supportedLocations =
-        {
-            "Gym",
-            "Home",
-            "Both"
-        };
-
-        if (!supportedLocations.Contains(profile.TrainingLocation))
+        if (!FitnessPreferenceOptions.TrainingLocations.Contains(profile.TrainingLocation))
         {
             throw new ArgumentException("Please select a valid training location.");
         }
