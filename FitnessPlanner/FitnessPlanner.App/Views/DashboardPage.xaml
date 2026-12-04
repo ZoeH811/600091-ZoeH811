@@ -25,6 +25,10 @@
 
             </VerticalStackLayout>
 
+            <Button
+                Text="My Profile"
+                Command="{Binding OpenProfileCommand}" />
+
             <!-- Temporary Authentication Testing -->
             <Border
                 Stroke="#D0D0D0"

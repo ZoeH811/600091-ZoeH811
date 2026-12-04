@@ -14,4 +14,12 @@ public interface INavigationService
     Task ShowLoginAsync();
 
     Task ShowOnboardingAsync();
+
+    // Profile management navigation
+
+    Task ShowProfileAsync();
+
+    Task ShowEditFitnessPreferencesAsync();
+
+    Task GoBackAsync();
 }

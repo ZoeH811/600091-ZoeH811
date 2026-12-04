@@ -226,6 +226,27 @@ public partial class DashboardViewModel : ObservableObject
         }
     }
 
+    /// <summary>
+    /// Opens the authenticated user's profile area.
+    /// </summary>
+    [RelayCommand]
+    private async Task OpenProfileAsync()
+    {
+        try
+        {
+            await navigationService.ShowProfileAsync();
+        }
+        catch (Exception ex)
+        {
+            Debug.WriteLine(
+                $"[Dashboard] Profile navigation failed: " +
+                $"{ex.GetType().Name}");
 
+            await Shell.Current.DisplayAlertAsync(
+                "Navigation unsuccessful",
+                "Unable to open your profile. Please try again.",
+                "OK");
+        }
+    }
 
 }

@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<ContentPage
+    x:Class="FitnessPlanner.App.Views.ProfilePage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:FitnessPlanner.App.ViewModels"
+    x:DataType="vm:ProfileViewModel"
+    Shell.NavBarIsVisible="True"
+    Shell.TabBarIsVisible="False"
+    Title="My Profile">
+
+    <ScrollView>
+
+        <VerticalStackLayout
+            Padding="24"
+            Spacing="20">
+
+            <Label
+                Text="My Profile"
+                FontSize="28"
+                FontAttributes="Bold" />
+
+            <VerticalStackLayout
+                Spacing="16"
+                IsVisible="{Binding IsProfileLoaded}">
+
+                <!-- Personal information -->
+
+                <Border Padding="16">
+
+                    <VerticalStackLayout Spacing="8">
+
+                        <Label
+                            Text="Personal information"
+                            FontSize="18"
+                            FontAttributes="Bold" />
+
+                        <Label Text="Display name" />
+
+                        <Label
+                            Text="{Binding DisplayName}"
+                            FontAttributes="Bold" />
+
+                        <Label Text="Email address" />
+
+                        <Label Text="{Binding Email}" />
+
+                    </VerticalStackLayout>
+
+                </Border>
+
+                <!-- Fitness preferences -->
+
+                <Border Padding="16">
+
+                    <VerticalStackLayout Spacing="12">
+
+                        <Label
+                            Text="Fitness preferences"
+                            FontSize="18"
+                            FontAttributes="Bold" />
+
+                        <Label Text="Primary fitness goal" />
+
+                        <Label
+                            Text="{Binding PrimaryGoal}"
+                            FontAttributes="Bold" />
+
+                        <Label Text="Fitness experience" />
+
+                        <Label
+                            Text="{Binding FitnessLevel}"
+                            FontAttributes="Bold" />
+
+                        <Label Text="Training frequency" />
+
+                        <Label
+                            Text="{Binding DaysPerWeek,
+                                StringFormat='{0} days per week'}"
+                            FontAttributes="Bold" />
+
+                        <Label Text="Preferred session duration" />
+
+                        <Label
+                            Text="{Binding PreferredSessionMinutes,
+                                StringFormat='{0} minutes'}"
+                            FontAttributes="Bold" />
+
+                        <Label Text="Training location" />
+
+                        <Label
+                            Text="{Binding TrainingLocation}"
+                            FontAttributes="Bold" />
+
+                        <Button
+                            Text="Edit profile and preferences"
+                            Command="{Binding EditFitnessPreferencesCommand}" />
+
+                    </VerticalStackLayout>
+
+                </Border>
+
+            </VerticalStackLayout>
+
+            <!-- Loading and error handling -->
+
+            <ActivityIndicator
+                IsRunning="{Binding IsBusy}"
+                IsVisible="{Binding IsBusy}" />
+
+            <Label
+                Text="{Binding ErrorMessage}"
+                TextColor="Red" />
+
+            <Button
+                Text="Refresh profile"
+                Command="{Binding LoadProfileCommand}" />
+
+            <!-- Account actions -->
+
+            <Button
+                Text="Log out"
+                Command="{Binding LogoutCommand}" />
+
+        </VerticalStackLayout>
+
+    </ScrollView>
+
+</ContentPage>

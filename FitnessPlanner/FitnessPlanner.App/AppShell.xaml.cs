@@ -8,6 +8,14 @@ namespace FitnessPlanner.App
         {
             InitializeComponent();
 
+            Routing.RegisterRoute(
+            nameof(ProfilePage),
+            typeof(ProfilePage));
+
+            Routing.RegisterRoute(
+                nameof(EditFitnessPreferencesPage),
+                typeof(EditFitnessPreferencesPage));
+
         }
     }
 }

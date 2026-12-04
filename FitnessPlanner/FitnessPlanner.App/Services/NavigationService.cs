@@ -1,4 +1,5 @@
 ﻿using FitnessPlanner.App.Services.Interfaces;
+using FitnessPlanner.App.Views;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace FitnessPlanner.App.Services;
@@ -83,6 +84,52 @@ public class NavigationService : INavigationService
             var page = serviceProvider.GetRequiredService<TPage>();
 
             window.Page = page;
+        });
+    }
+
+    /// <summary>
+    /// Navigates to the authenticated user's profile.
+    /// </summary>
+    public Task ShowProfileAsync()
+    {
+        return NavigateWithinShellAsync(nameof(ProfilePage));
+    }
+
+    /// <summary>
+    /// Navigates to the fitness preference editing page.
+    /// </summary>
+    public Task ShowEditFitnessPreferencesAsync()
+    {
+        return NavigateWithinShellAsync(
+            nameof(EditFitnessPreferencesPage));
+    }
+
+    /// <summary>
+    /// Returns to the previous page in the
+    /// current Shell navigation stack.
+    /// </summary>
+    public Task GoBackAsync()
+    {
+        return NavigateWithinShellAsync("..");
+    }
+
+    /// <summary>
+    /// Performs navigation within the currently active
+    /// Shell on the application's main thread.
+    /// </summary>
+    private Task NavigateWithinShellAsync(string route)
+    {
+        return MainThread.InvokeOnMainThreadAsync(async () =>
+        {
+            var shell = Shell.Current;
+
+            if (shell is null)
+            {
+                throw new InvalidOperationException(
+                    "No active application shell was found.");
+            }
+
+            await shell.GoToAsync(route);
         });
     }
 }
