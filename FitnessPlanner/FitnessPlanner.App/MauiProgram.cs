@@ -79,9 +79,9 @@ namespace FitnessPlanner.App
             // User profile management
 
             builder.Services.AddTransient<ProfileViewModel>();
-
             builder.Services.AddTransient<ProfilePage>();
 
+            builder.Services.AddTransient<EditFitnessPreferencesViewModel>();
             builder.Services.AddTransient<EditFitnessPreferencesPage>();
 
             // Temporary authentication
