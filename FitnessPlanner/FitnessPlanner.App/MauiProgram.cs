@@ -97,8 +97,7 @@ namespace FitnessPlanner.App
             builder.Services.AddSingleton<Supabase.Client>(
                 serviceProvider =>
                 {
-                    var sessionPersistence = serviceProvider
-                        .GetRequiredService<SupabaseSessionPersistence>();
+                    var sessionPersistence = serviceProvider.GetRequiredService<SupabaseSessionPersistence>();
 
                     var options = new Supabase.SupabaseOptions
                     {
@@ -107,10 +106,7 @@ namespace FitnessPlanner.App
                         SessionHandler = sessionPersistence
                     };
 
-                    return new Supabase.Client(
-                        SupabaseConfig.Url,
-                        SupabaseConfig.PublishableKey,
-                        options);
+                    return new Supabase.Client(SupabaseConfig.Url, SupabaseConfig.PublishableKey, options);
                 });
 
             // Register the cloud infrastructure initialisation service.
@@ -120,9 +116,7 @@ namespace FitnessPlanner.App
             builder.Services.AddSingleton<SecureSessionStorage>();
 
             // Cloud-based authentication
-            builder.Services.AddSingleton<
-                IAuthenticationService,
-                SupabaseAuthenticationService>();
+            builder.Services.AddSingleton<IAuthenticationService, SupabaseAuthenticationService>();
 
             return builder.Build();
         }

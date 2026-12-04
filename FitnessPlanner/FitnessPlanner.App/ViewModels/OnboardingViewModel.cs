@@ -4,7 +4,6 @@ using FitnessPlanner.App.Services.Interfaces;
 using FitnessPlanner.Core.Constants;
 using FitnessPlanner.Core.Interfaces;
 using FitnessPlanner.Core.Models;
-using IntelliJ.Lang.Annotations;
 using System.Diagnostics;
 
 namespace FitnessPlanner.App.ViewModels;
@@ -15,9 +14,9 @@ namespace FitnessPlanner.App.ViewModels;
 public partial class OnboardingViewModel : ObservableObject
 {
     private readonly IAuthenticationService authenticationService;
-    private readonly INavigationService navigationService;
     private readonly IUserProfileService userProfileService;
-
+    private readonly INavigationService navigationService;
+   
     private string? loadedUserId;
 
     [ObservableProperty]
@@ -53,7 +52,12 @@ public partial class OnboardingViewModel : ObservableObject
 
     public IReadOnlyList<string> TrainingLocations => FitnessPreferenceOptions.TrainingLocations;
 
-    public IReadOnlyList<int> TrainingDayOptions { get; } = Enumerable.Range(1, 7).ToArray();
+    public IReadOnlyList<int> TrainingDayOptions { get; } =
+        Enumerable.Range(
+            FitnessPreferenceOptions.MinimumTrainingDays,
+            FitnessPreferenceOptions.MaximumTrainingDays -
+            FitnessPreferenceOptions.MinimumTrainingDays + 1)
+        .ToArray();
 
     public OnboardingViewModel(
         IAuthenticationService authenticationService, IUserProfileService userProfileService,
@@ -78,26 +82,22 @@ public partial class OnboardingViewModel : ObservableObject
             IsBusy = true;
             ErrorMessage = string.Empty;
 
-            var user = await authenticationService
-                .GetCurrentUserAsync();
+            var user = await authenticationService.GetCurrentUserAsync();
 
             if (user is null)
             {
-                await navigationService
-                    .ShowAuthenticationAsync();
+                await navigationService.ShowAuthenticationAsync();
 
                 return;
             }
 
-            var profile = await userProfileService
-                .GetProfileAsync(user.UserId);
+            var profile = await userProfileService.GetProfileAsync(user.UserId);
 
             if (profile is not null)
             {
                 if (profile.IsOnboardingCompleted)
                 {
-                    await navigationService
-                        .ShowMainApplicationAsync();
+                    await navigationService.ShowMainApplicationAsync();
 
                     return;
                 }
@@ -107,8 +107,7 @@ public partial class OnboardingViewModel : ObservableObject
                 PrimaryGoal = profile.PrimaryGoal;
                 DaysPerWeek = profile.DaysPerWeek;
 
-                PreferredSessionMinutes =
-                    profile.PreferredSessionMinutes;
+                PreferredSessionMinutes = profile.PreferredSessionMinutes;
 
                 TrainingLocation = profile.TrainingLocation;
             }
@@ -116,17 +115,13 @@ public partial class OnboardingViewModel : ObservableObject
             loadedUserId = user.UserId;
             IsProfileLoaded = true;
 
-            Debug.WriteLine(
-                "[Onboarding] Profile loaded successfully.");
+            Debug.WriteLine("[Onboarding] Profile loaded successfully.");
         }
         catch (Exception ex)
         {
-            ErrorMessage =
-                "Unable to load your fitness profile. " +
-                "Please try again.";
+            ErrorMessage = "Unable to load your fitness profile. " + "Please try again.";
 
-            Debug.WriteLine(
-                $"[Onboarding] Load failed: {ex.GetType().Name}");
+            Debug.WriteLine($"[Onboarding] Load failed: {ex.GetType().Name}");
         }
         finally
         {
@@ -135,8 +130,7 @@ public partial class OnboardingViewModel : ObservableObject
     }
 
     /// <summary>
-    /// Validates and persists the user's fitness profile
-    /// before completing onboarding.
+    /// Validates and persists the users fitness profile before completing onboarding.
     /// </summary>
     [RelayCommand]
     private async Task CompleteOnboardingAsync()
@@ -149,13 +143,11 @@ public partial class OnboardingViewModel : ObservableObject
             IsBusy = true;
             ErrorMessage = string.Empty;
 
-            var user = await authenticationService
-                .GetCurrentUserAsync();
+            var user = await authenticationService.GetCurrentUserAsync();
 
             if (user is null)
             {
-                await navigationService
-                    .ShowAuthenticationAsync();
+                await navigationService.ShowAuthenticationAsync();
 
                 return;
             }
@@ -164,8 +156,7 @@ public partial class OnboardingViewModel : ObservableObject
             {
                 IsProfileLoaded = false;
 
-                ErrorMessage =
-                    "Your account has changed. Reload your profile.";
+                ErrorMessage = "Your account has changed. Reload your profile.";
 
                 return;
             }
@@ -182,22 +173,18 @@ public partial class OnboardingViewModel : ObservableObject
 
                 DaysPerWeek = DaysPerWeek,
 
-                PreferredSessionMinutes =
-                    PreferredSessionMinutes,
+                PreferredSessionMinutes = PreferredSessionMinutes,
 
                 TrainingLocation = TrainingLocation,
 
                 IsOnboardingCompleted = true
             };
 
-            await userProfileService
-                .SaveProfileAsync(profile);
+            await userProfileService.SaveProfileAsync(profile);
 
-            Debug.WriteLine(
-                "[Onboarding] Fitness profile saved successfully.");
+            Debug.WriteLine("[Onboarding] Fitness profile saved successfully.");
 
-            await navigationService
-                .ShowMainApplicationAsync();
+            await navigationService.ShowMainApplicationAsync();
         }
         catch (ArgumentException ex)
         {
@@ -206,12 +193,9 @@ public partial class OnboardingViewModel : ObservableObject
         }
         catch (Exception ex)
         {
-            ErrorMessage =
-                "Unable to complete setup. Please try again.";
+            ErrorMessage = "Unable to complete setup. Please try again.";
 
-            Debug.WriteLine(
-                $"[Onboarding] Completion failed: " +
-                $"{ex.GetType().Name}");
+            Debug.WriteLine($"[Onboarding] Completion failed: " + $"{ex.GetType().Name}");
         }
         finally
         {
@@ -220,7 +204,7 @@ public partial class OnboardingViewModel : ObservableObject
     }
 
     /// <summary>
-    /// Allows the user to leave onboarding by ending their authenticated session.
+    /// Allows the user to leave onboarding by ending their authenticated session
     /// </summary>
     [RelayCommand]
     private async Task LogoutAsync()
